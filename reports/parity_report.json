@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "model_type": "NLP",
+  "task": "classification",
+  "backends": {
+    "onnx": {
+      "n_rows": 300,
+      "row_errors": 0,
+      "first_error": null,
+      "max_difference": null,
+      "mean_difference": null,
+      "difference_kind": "label_only",
+      "mismatching_rows": 0,
+      "mismatching_row_indices": [],
+      "tolerance": {
+        "prob_tol": 0.001,
+        "label_mismatch_frac": 0.005
+      },
+      "status": "PASS",
+      "metrics": {
+        "deployed": {
+          "accuracy": 0.9333333333333333,
+          "f1_macro": 0.9299425528933726
+        },
+        "in_memory": {
+          "accuracy": 0.9333333333333333,
+          "f1_macro": 0.9299425528933726
+        }
+      }
+    },
+    "text_weights_json": {
+      "n_rows": 300,
+      "row_errors": 0,
+      "first_error": null,
+      "max_difference": null,
+      "mean_difference": null,
+      "difference_kind": "label_only",
+      "mismatching_rows": 0,
+      "mismatching_row_indices": [],
+      "tolerance": {
+        "prob_tol": 0.001,
+        "label_mismatch_frac": 0.005
+      },
+      "status": "PASS",
+      "metrics": {
+        "deployed": {
+          "accuracy": 0.9333333333333333,
+          "f1_macro": 0.9299425528933726
+        },
+        "in_memory": {
+          "accuracy": 0.9333333333333333,
+          "f1_macro": 0.9299425528933726
+        }
+      }
+    }
+  },
+  "notes": [],
+  "tolerances": {
+    "prob_tol": 0.001,
+    "label_mismatch_frac": 0.005,
+    "reg_rel_tol": 0.001
+  },
+  "pinned_runtime_check": {
+    "ok": true,
+    "detail": "IR 10 / opsets within the pinned onnxruntime limits",
+    "pin": "onnxruntime==1.19.2"
+  },
+  "serving_prep_parity": {
+    "status": "PASS",
+    "n_probes": 8,
+    "pii_masking": true,
+    "source_marker_stripping": true,
+    "probes_changed": 7,
+    "mismatching_probes": 0
+  },
+  "n_rows": 300,
+  "max_difference": null,
+  "mean_difference": null,
+  "mismatching_rows": 0,
+  "resulting_metrics_via_deployed_path": {
+    "onnx": {
+      "accuracy": 0.9333333333333333,
+      "f1_macro": 0.9299425528933726
+    },
+    "text_weights_json": {
+      "accuracy": 0.9333333333333333,
+      "f1_macro": 0.9299425528933726
+    }
+  }
+}

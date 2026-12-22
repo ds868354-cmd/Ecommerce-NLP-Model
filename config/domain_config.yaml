@@ -1,0 +1,3 @@
+industry: "ecommerce"
+drop_sensitive_features: false
+keep_columns: ["raw_review_text", "device_used"]

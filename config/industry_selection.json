@@ -1,0 +1,41 @@
+{
+  "model_type": "NLP",
+  "industry": "ecommerce_retail",
+  "label": "Ecommerce Retail",
+  "source": "explicit (--industry / config)",
+  "mode": "auto",
+  "columns_hash": "98119a8c4be76bab",
+  "suggestions": [
+    {
+      "industry": "ecommerce_retail",
+      "label": "Ecommerce Retail",
+      "score": 1.4,
+      "confidence_pct": 41.0
+    },
+    {
+      "industry": "linguistics_translation",
+      "label": "Linguistics Translation",
+      "score": 0.15,
+      "confidence_pct": 4.0
+    },
+    {
+      "industry": "genealogy_ancestry_services",
+      "label": "Genealogy Ancestry Services",
+      "score": 0.15,
+      "confidence_pct": 4.0
+    },
+    {
+      "industry": "fintech_payments",
+      "label": "Fintech Payments",
+      "score": 0.1,
+      "confidence_pct": 3.0
+    },
+    {
+      "industry": "media_ott",
+      "label": "Media Ott",
+      "score": 0.1,
+      "confidence_pct": 3.0
+    }
+  ],
+  "governance_applied": true
+}

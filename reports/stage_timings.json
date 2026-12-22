@@ -1,0 +1,110 @@
+{
+  "stages": [
+    {
+      "stage": "route",
+      "seconds": 448.87,
+      "nested": false
+    },
+    {
+      "stage": "train_text_classifier",
+      "seconds": 136.73,
+      "nested": true
+    },
+    {
+      "stage": "fit_tfidf_vectorizer",
+      "seconds": 89.97,
+      "nested": true
+    },
+    {
+      "stage": "compute_honest_metrics",
+      "seconds": 3.37,
+      "nested": true
+    },
+    {
+      "stage": "compute_honest_metrics",
+      "seconds": 2.4,
+      "nested": true
+    },
+    {
+      "stage": "run_deployability_governance",
+      "seconds": 2.35,
+      "nested": false
+    },
+    {
+      "stage": "run_export_parity_test",
+      "seconds": 2.33,
+      "nested": true
+    },
+    {
+      "stage": "export_classical_onnx",
+      "seconds": 0.15,
+      "nested": false
+    },
+    {
+      "stage": "generate_readme",
+      "seconds": 0.09,
+      "nested": false
+    },
+    {
+      "stage": "write_ci_and_guard_files",
+      "seconds": 0.05,
+      "nested": false
+    },
+    {
+      "stage": "generate_app_py",
+      "seconds": 0.02,
+      "nested": false
+    },
+    {
+      "stage": "generate_enterprise_bundle",
+      "seconds": 0.01,
+      "nested": false
+    },
+    {
+      "stage": "verify_no_pickle_joblib",
+      "seconds": 0.01,
+      "nested": false
+    },
+    {
+      "stage": "generate_pipeline_run_summary",
+      "seconds": 0.0,
+      "nested": false
+    },
+    {
+      "stage": "generate_analysis_notebook",
+      "seconds": 0.0,
+      "nested": false
+    }
+  ],
+  "hardware": {
+    "cpu_cores": 2,
+    "cpu_vendor": "Intel",
+    "ram_total_gb": 13.605818368,
+    "ram_available_gb": 9.972555776,
+    "cuda": {
+      "available": true,
+      "count": 1,
+      "devices": [
+        {
+          "name": "Tesla T4",
+          "vram_gb": 15.6
+        }
+      ],
+      "source": "torch",
+      "torch_usable": true
+    },
+    "tpu": {
+      "available": false,
+      "device_count": 0,
+      "reason": "no TPU environment hints found"
+    },
+    "mps": false,
+    "deep_device": "cuda",
+    "booster_gpu": {
+      "xgboost": true
+    },
+    "notes": []
+  },
+  "scale_plan": null,
+  "ram_guard": null
+}

@@ -1,0 +1,13 @@
+{
+  "status": "NOT_APPLICABLE",
+  "per_column": {},
+  "business_justified_accepted": {},
+  "threshold": 0.8,
+  "test_split_disparate_impact": {},
+  "reweighing": {
+    "applied": false,
+    "reason": "no fairness reweighing ran for this model type / configuration"
+  },
+  "post_process_mitigated": false,
+  "status_detail": "NOT_APPLICABLE"
+}

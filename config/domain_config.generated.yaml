@@ -1,0 +1,13 @@
+description: 'Generated for THIS dataset by Enterprise AI AutoML Pipeline 1.0.0 (column
+  names only, no values). Not read automatically: rename it to domain_config.yaml
+  to reuse it; the `dataset:` block makes a run on a different dataset ignore it.
+  Findings: domain_config_report.json.'
+dataset:
+  n_columns: 0
+  columns_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  columns: []
+domain:
+  industry: ecommerce_retail
+  auto_drop_sensitive: false
+  keep_sensitive_columns: []
+  extra_sensitive_columns: []

@@ -1,0 +1,94 @@
+{
+  "verdict": "DEPLOYABLE",
+  "applicable": true,
+  "model_type": "NLP",
+  "task": "classification",
+  "reasons": [
+    {
+      "severity": "info",
+      "code": "quality_evidence_missing",
+      "message": "ROC-AUC / PR-AUC could not be measured for NLP.",
+      "value": null,
+      "threshold": null
+    },
+    {
+      "severity": "info",
+      "code": "quality_evidence_missing",
+      "message": "train-validation gap could not be measured for NLP.",
+      "value": null,
+      "threshold": null
+    }
+  ],
+  "thresholds": {
+    "enabled": true,
+    "classification": {
+      "min_error_reduction_block": 0.02,
+      "min_error_reduction_demo": 0.15,
+      "imbalance_aware": true,
+      "imbalance_ratio_min": 4.0,
+      "min_pr_auc_lift": 1.35,
+      "min_balanced_accuracy": 0.55,
+      "alt_min_class_recall": 0.12,
+      "alt_precision_lift": 3.0,
+      "imbalance_requires_fairness": true,
+      "min_f1_skill_block": 0.05,
+      "min_f1_skill_demo": 0.3,
+      "never_predicted_block_frac": 0.5,
+      "min_recall_demo": 0.3,
+      "min_recall_support": 5,
+      "recall_block_level": 0.1,
+      "recall_block_frac": 0.5
+    },
+    "regression": {
+      "min_r2_block": 0.0,
+      "min_r2_demo": 0.3,
+      "min_mae_improvement_block": 0.0,
+      "min_mae_improvement_demo": 0.05,
+      "naive_skill_check": true,
+      "min_naive_skill_demo": 0.02
+    },
+    "small_data": {
+      "min_train_rows_block": 20,
+      "min_train_rows_demo": 200,
+      "min_test_rows_block": 10,
+      "min_test_rows_demo": 50,
+      "min_rows_per_class_block": 2,
+      "min_rows_per_class_demo": 10
+    },
+    "cv_gap": {
+      "demo": 0.15,
+      "block": 0.4
+    },
+    "label_conflict_row_share_demo": 0.2,
+    "easy_data_action": "info",
+    "easy_data_min_score": 0.98,
+    "easy_data_max_vocab": 100,
+    "perfect_score_action": "demo_only",
+    "deterministic_formula_action": "demo_only",
+    "allow_deterministic_formula": false,
+    "allow_perfect_score_small_dataset": true,
+    "small_dataset_max_images": 10000,
+    "small_dataset_cv_min": 0.95,
+    "small_dataset_cv_max_std": 0.03,
+    "allow_perfect_score": false,
+    "dl_worse_action": "demo_only",
+    "parity_fail_action": "demo_only",
+    "parity_required": true,
+    "fairness_disparity_action": "demo_only",
+    "sensitive_review_action": "demo_only"
+  },
+  "ci_floors": {},
+  "banner": "Deployability gate: DEPLOYABLE -- all configured checks passed. Bundle VERIFIED: hold-out metrics and export parity (PASSED).",
+  "fixed": [],
+  "warnings": [],
+  "export_parity_status": "PASSED",
+  "verification": {
+    "status": "VERIFIED",
+    "holdout_metrics_available": true,
+    "export_parity_status": "PASSED",
+    "subgroup_fairness": "NOT_APPLICABLE",
+    "subgroup_fairness_blocks_verification": false,
+    "note": "hold-out metrics and export parity both verified; subgroup fairness not applicable (does not block)"
+  },
+  "approximate_metrics": false
+}

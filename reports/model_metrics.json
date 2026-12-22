@@ -1,0 +1,26 @@
+{
+  "best_model_name": "logistic_regression",
+  "generator_version": "1.0.0",
+  "metrics": {
+    "accuracy": 0.9288619429290355,
+    "accuracy_error_reduction": 0.7967839881026149,
+    "accuracy_lift_vs_baseline": 0.278923,
+    "baseline_accuracy": 0.6499387208381688,
+    "baseline_f1_macro": 0.3939168846876931,
+    "baseline_headline_value": 0.6499387208381688,
+    "f1_macro": 0.9229427864864141,
+    "f1_macro_lift_vs_baseline": 0.529026,
+    "f1_macro_skill": 0.8728603197040405,
+    "f1_weighted": 0.9293472146182931,
+    "headline_metric_value": 0.9288619429290355,
+    "majority_baseline_accuracy": 0.649939,
+    "majority_baseline_f1_macro": 0.393917,
+    "min_class_recall": 0.9278,
+    "n_classes_below_recall_0_70": 0.0,
+    "source_markers_rows_changed": 0.0
+  },
+  "model_type": "NLP",
+  "n_test": 92201,
+  "schema": 1,
+  "task": "classification"
+}

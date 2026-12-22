@@ -1,0 +1,550 @@
+{
+  "LeakageFixed": {
+    "tag": "[LeakageFixed]",
+    "count": 0,
+    "actions": []
+  },
+  "HighDominanceFeature": {
+    "tag": "[HighDominanceFeature]",
+    "count": 0,
+    "features": []
+  },
+  "PotentialLeakage": {
+    "tag": "[PotentialLeakage]",
+    "count": 0,
+    "flagged": [],
+    "dropped_by_other_scans": [],
+    "postfit_check": {
+      "gain_share_threshold": 0.75,
+      "max_val_roc_auc": 0.65,
+      "val_roc_auc": null,
+      "top_feature": null,
+      "top_gain_share": null,
+      "evaluated": false,
+      "reason": "not a TABULAR_ML result"
+    }
+  },
+  "model_type": "NLP",
+  "paradigm": "nlp",
+  "elapsed_sec": 247.374,
+  "auto_dropped_columns": {},
+  "settings": {
+    "enabled": true,
+    "strict": false,
+    "write_report": true,
+    "advisory_sample_rows": 20000,
+    "tabular": {
+      "standardize_null_tokens": true,
+      "null_token_max_share": 0.3,
+      "recoerce_numeric_text": true,
+      "advisory_backend": true
+    },
+    "text": {
+      "drop_empty_texts": false,
+      "report_language": true,
+      "report_text_stats": true,
+      "merge_dialogue": false,
+      "dialogue_window": 3
+    },
+    "sequence": {
+      "report": true,
+      "max_points": 200000
+    },
+    "images": {
+      "report": true,
+      "max_images": 3000,
+      "min_sharpness": 20.0,
+      "dup_max_hamming": 4
+    },
+    "rag": {
+      "dedupe_exact": true,
+      "drop_noisy_chunks": true,
+      "ocr_noise_threshold": 0.5,
+      "max_drop_frac": 0.2,
+      "min_chunk_chars": 20,
+      "strip_markup": true,
+      "anonymize": false,
+      "flatten_metadata": true
+    },
+    "rl": {
+      "dataset_path": null,
+      "episode_col": null,
+      "step_col": null,
+      "state_cols": null,
+      "action_col": null,
+      "reward_col": null,
+      "done_col": "done"
+    },
+    "pillars": {
+      "enabled": true,
+      "sample_rows": 5000,
+      "tabular": {
+        "mi_signal_check": true,
+        "label_quality": true,
+        "drop_label_issues": false,
+        "label_issue_max_share": 0.3,
+        "label_issue_max_class_drop": 0.25,
+        "label_issue_protect_rare_share": 0.25,
+        "drop_zero_signal_features": true,
+        "zero_signal_mi_floor": 0.001,
+        "leakage_scan": true,
+        "leakage_auc": 0.85,
+        "leakage_corr": 0.9,
+        "leakage_corr_regression": 0.97,
+        "leakage_nmi": 0.8,
+        "leakage_max_drop_share": 0.3,
+        "potential_leakage_scan": true,
+        "potential_leakage_action": "drop",
+        "potential_leakage_patterns": [
+          "_logged",
+          "recovery_",
+          "outcome",
+          "resolved",
+          "closed_",
+          "target_copy"
+        ],
+        "postfit_leak_gain_share": 0.75,
+        "postfit_leak_max_val_auc": 0.65,
+        "wide_screen": true,
+        "variant_audit": true,
+        "recon_gate": true
+      },
+      "geometric": {
+        "recon_gate": true,
+        "robust_cluster_probe": true,
+        "probe_rows": 3000
+      },
+      "text": {
+        "screen_boundary": true,
+        "perplexity_audit": true,
+        "profanity_terms": null
+      },
+      "rag": {
+        "reject_injection": true,
+        "profanity_action": "flag",
+        "perplexity_action": "flag",
+        "metadata_schema": null,
+        "reject_invalid_metadata": false,
+        "profanity_terms": null
+      },
+      "sequence": {
+        "winsor_window": 50,
+        "winsor_k": 4.0
+      },
+      "images": {
+        "channel_stats": true,
+        "max_images": 300,
+        "mean_tolerance": 0.15
+      }
+    }
+  },
+  "steps_executed_by_agent": [
+    {
+      "step": "text_stats_report",
+      "status": "applied",
+      "rows": 1500
+    },
+    {
+      "step": "pillar_text_boundary_screen",
+      "status": "applied",
+      "n_texts": 1500,
+      "n_injection": 0,
+      "n_profanity": 0
+    },
+    {
+      "step": "pillar_perplexity_audit",
+      "status": "applied",
+      "n_flagged": 87
+    },
+    {
+      "step": "language_detection_report",
+      "status": "skipped",
+      "reason": "optional package `langdetect` not installed (or texts empty)"
+    }
+  ],
+  "warnings": [],
+  "findings": {
+    "text": {
+      "text_stats_mean": [
+        5.4812,
+        3.7825,
+        0.0242,
+        0.0362,
+        3.8765
+      ]
+    },
+    "pillars": {
+      "P5_text_boundary_NLP": {
+        "n_texts": 1500,
+        "n_injection": 0,
+        "n_profanity": 0,
+        "injection_examples": []
+      },
+      "P1_text_perplexity_NLP": {
+        "status": "applied",
+        "engine": "char-3gram proxy (not a grammar model)",
+        "n_flagged": 87,
+        "flag_share": 0.058,
+        "median_ppl": 4.226,
+        "threshold": 6.444
+      },
+      "P1_potential_leakage_postfit": {
+        "gain_share_threshold": 0.75,
+        "max_val_roc_auc": 0.65,
+        "val_roc_auc": null,
+        "top_feature": null,
+        "top_gain_share": null,
+        "evaluated": false,
+        "reason": "not a TABULAR_ML result"
+      }
+    }
+  },
+  "pipeline_features_delegated": [
+    {
+      "feature": "missing_label_rows",
+      "what": "rows with an empty label dropped (and saved)",
+      "functions": [
+        "_drop_missing_label_rows"
+      ],
+      "missing_functions": [],
+      "status": "present"
+    },
+    {
+      "feature": "text_cleaning",
+      "what": "html/emoji/unicode clean-up (v1 + v2 tables)",
+      "functions": [
+        "nlp_preprocess_text",
+        "nlp_clean_text_v2"
+      ],
+      "missing_functions": [],
+      "status": "present"
+    },
+    {
+      "feature": "script_profile_analyzer",
+      "what": "script mix -> word/char analyzer choice",
+      "functions": [
+        "_nlp_script_profile",
+        "_select_nlp_analyzer"
+      ],
+      "missing_functions": [],
+      "status": "present"
+    },
+    {
+      "feature": "duplicates_and_conflicts",
+      "what": "exact+cleaned duplicates, conflicting labels",
+      "functions": [
+        "_nlp_data_sanity",
+        "_dedupe_text_pairs",
+        "_text_label_conflicts"
+      ],
+      "missing_functions": [],
+      "status": "present"
+    },
+    {
+      "feature": "leak_warnings",
+      "what": "text-length / keyword-lookup / templated-text warnings",
+      "functions": [
+        "_text_length_leak_warning",
+        "_text_label_keyword_warning"
+      ],
+      "missing_functions": [],
+      "status": "present"
+    },
+    {
+      "feature": "task_resolution",
+      "what": "classification vs regression from the labels",
+      "functions": [
+        "resolve_supervised_task",
+        "quantile_stratified_split"
+      ],
+      "missing_functions": [],
+      "status": "present"
+    },
+    {
+      "feature": "tfidf_vectoriser",
+      "what": "TF-IDF (sampled fit + chunked transform) saved as plain JSON",
+      "functions": [
+        "fit_tfidf_vectorizer",
+        "_tfidf_transform_chunked",
+        "save_tfidf_vocabulary",
+        "load_tfidf_vocabulary"
+      ],
+      "missing_functions": [],
+      "status": "present"
+    },
+    {
+      "feature": "regression_target",
+      "what": "target transform for text regression",
+      "functions": [
+        "choose_target_transform",
+        "fit_regression_target_recipe"
+      ],
+      "missing_functions": [],
+      "status": "present"
+    },
+    {
+      "feature": "language_audit",
+      "what": "script mix / translation signs",
+      "functions": [
+        "text_language_audit"
+      ],
+      "missing_functions": [],
+      "status": "present"
+    },
+    {
+      "feature": "step_ledger_blueprint",
+      "what": "ledger + blueprint",
+      "functions": [
+        "get_blueprint",
+        "PipelineStepLedger"
+      ],
+      "missing_functions": [],
+      "status": "present"
+    }
+  ],
+  "pipeline_features_missing": [],
+  "agent_features": [
+    {
+      "feature": "empty_text_rows",
+      "agent_rules": "NLP",
+      "mode": "api",
+      "implemented_by": "PipelineDataArchitect.run_text (text.drop_empty_texts)",
+      "why_not_wired": "the pipeline already drops rows that are empty after cleaning (_nlp_data_sanity); agent pass is an optional earlier duplicate",
+      "ran_this_run": false
+    },
+    {
+      "feature": "language_detection_report",
+      "agent_rules": "NLP4",
+      "mode": "audit",
+      "implemented_by": "detect_language (optional langdetect)",
+      "why_not_wired": "",
+      "ran_this_run": false
+    },
+    {
+      "feature": "text_stats_report",
+      "agent_rules": "NLP43/44/47",
+      "mode": "audit",
+      "implemented_by": "TextStats",
+      "why_not_wired": "",
+      "ran_this_run": true
+    },
+    {
+      "feature": "dialogue_merge",
+      "agent_rules": "NLP10",
+      "mode": "wired",
+      "implemented_by": "merge_dialogue (opt-in: text_settings.merge_dialogue)",
+      "why_not_wired": "",
+      "ran_this_run": false
+    },
+    {
+      "feature": "full_text_cleaner",
+      "agent_rules": "NLP1-20",
+      "mode": "api",
+      "implemented_by": "TextCleaner (abbreviations, boilerplate, toxic terms, perplexity filter)",
+      "why_not_wired": "its normalisation must also run at inference; the pipeline's own cleaner already does",
+      "ran_this_run": false
+    },
+    {
+      "feature": "transformer_tokenisation",
+      "agent_rules": "NLP",
+      "mode": "api",
+      "implemented_by": "TransformerTokenization (stride windows, label alignment, length buckets)",
+      "why_not_wired": "used by the LLM_FINETUNE track, not by the TF-IDF NLP track",
+      "ran_this_run": false
+    },
+    {
+      "feature": "vocab_oov_drift",
+      "agent_rules": "NLP48",
+      "mode": "api",
+      "implemented_by": "TextBackend.vocab_drift",
+      "why_not_wired": "",
+      "ran_this_run": false
+    }
+  ],
+  "rule_coverage": {
+    "implemented": 43,
+    "model_side": 6,
+    "not_automated": 1
+  },
+  "pillars": {
+    "summary": {
+      "1": {
+        "name": "Data Quality",
+        "items": 2,
+        "complete": 2,
+        "by_mode": {
+          "wired": 1,
+          "audit": 1
+        }
+      },
+      "2": {
+        "name": "Statistical Geometry",
+        "items": 1,
+        "complete": 1,
+        "by_mode": {
+          "wired": 1
+        }
+      },
+      "3": {
+        "name": "Runtime & Production",
+        "items": 2,
+        "complete": 2,
+        "by_mode": {
+          "opt_in": 2
+        }
+      },
+      "4": {
+        "name": "Formatting Corruptions",
+        "items": 2,
+        "complete": 2,
+        "by_mode": {
+          "opt_in": 1,
+          "api": 1
+        }
+      },
+      "5": {
+        "name": "Adversarial Security",
+        "items": 1,
+        "complete": 1,
+        "by_mode": {
+          "wired": 1
+        }
+      }
+    },
+    "matrix": [
+      {
+        "pillar": 1,
+        "pillar_name": "Data Quality",
+        "item": "sha256_dedupe",
+        "requirement": "SHA-256 paragraph de-duplication",
+        "functions": [
+          "sha256"
+        ],
+        "mode": "wired",
+        "missing_functions": [],
+        "complete": true,
+        "note": "RAG chunks"
+      },
+      {
+        "pillar": 1,
+        "pillar_name": "Data Quality",
+        "item": "perplexity_gate",
+        "requirement": "grammatical perplexity gate",
+        "functions": [
+          "perplexity_gate",
+          "CharNgramPerplexity"
+        ],
+        "mode": "audit",
+        "missing_functions": [],
+        "complete": true,
+        "note": "char-n-gram proxy; a real LM can be plugged into TextCleaner(perplexity_fn=...)"
+      },
+      {
+        "pillar": 2,
+        "pillar_name": "Statistical Geometry",
+        "item": "bounded_vocab_csr",
+        "requirement": "max_features<=50000 in CSR",
+        "functions": [
+          "fit_tfidf_vectorizer"
+        ],
+        "mode": "wired",
+        "missing_functions": [],
+        "complete": true,
+        "note": "configured cap (default 10000) is stricter than 50000"
+      },
+      {
+        "pillar": 3,
+        "pillar_name": "Runtime & Production",
+        "item": "pydantic_metadata",
+        "requirement": "Pydantic schema validation of metadata",
+        "functions": [
+          "validate_metadata"
+        ],
+        "mode": "opt_in",
+        "missing_functions": [],
+        "complete": true,
+        "note": "data_architect_settings.rag.metadata_schema"
+      },
+      {
+        "pillar": 3,
+        "pillar_name": "Runtime & Production",
+        "item": "pii_masking",
+        "requirement": "PII masking",
+        "functions": [
+          "anonymize",
+          "_mask_free_text_pii"
+        ],
+        "mode": "opt_in",
+        "missing_functions": [],
+        "complete": true,
+        "note": "RAG: data_architect_settings.rag.anonymize=true (default off: the phone/card regexes also mask long numeric runs in tables); NLP sample file: always masked"
+      },
+      {
+        "pillar": 4,
+        "pillar_name": "Formatting Corruptions",
+        "item": "semantic_chunking",
+        "requirement": "embedding-distance semantic chunking",
+        "functions": [
+          "semantic_chunks"
+        ],
+        "mode": "opt_in",
+        "missing_functions": [],
+        "complete": true,
+        "note": "rag.semantic_chunking; changes chunk boundaries"
+      },
+      {
+        "pillar": 4,
+        "pillar_name": "Formatting Corruptions",
+        "item": "layout_aware_parser",
+        "requirement": "LlamaParse layout-aware parsing",
+        "functions": [
+          "RagBackend"
+        ],
+        "mode": "api",
+        "missing_functions": [],
+        "complete": true,
+        "note": "plug a callable through rag layout_parser"
+      },
+      {
+        "pillar": 5,
+        "pillar_name": "Adversarial Security",
+        "item": "profanity_injection_screen",
+        "requirement": "profanity dictionary + prompt-injection regex at ingestion",
+        "functions": [
+          "screen_text_boundary",
+          "sanitize_retrieved_context"
+        ],
+        "mode": "wired",
+        "missing_functions": [],
+        "complete": true,
+        "note": "RAG: injection chunks rejected, profanity flagged; NLP: audit"
+      }
+    ],
+    "incomplete_items": [],
+    "findings": {
+      "P5_text_boundary_NLP": {
+        "n_texts": 1500,
+        "n_injection": 0,
+        "n_profanity": 0,
+        "injection_examples": []
+      },
+      "P1_text_perplexity_NLP": {
+        "status": "applied",
+        "engine": "char-3gram proxy (not a grammar model)",
+        "n_flagged": 87,
+        "flag_share": 0.058,
+        "median_ppl": 4.226,
+        "threshold": 6.444
+      },
+      "P1_potential_leakage_postfit": {
+        "gain_share_threshold": 0.75,
+        "max_val_roc_auc": 0.65,
+        "val_roc_auc": null,
+        "top_feature": null,
+        "top_gain_share": null,
+        "evaluated": false,
+        "reason": "not a TABULAR_ML result"
+      }
+    }
+  }
+}

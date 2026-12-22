@@ -1,0 +1,25 @@
+{
+  "model": {
+    "type": "NLP",
+    "task": "classification",
+    "target_col": null
+  },
+  "industry": {
+    "applied": "ecommerce_retail",
+    "confidence": null,
+    "detected": true,
+    "evidence": [],
+    "active_domains": [
+      "healthcare",
+      "finance",
+      "real_estate",
+      "hr",
+      "ecommerce_retail"
+    ]
+  },
+  "sensitive_columns_found": {},
+  "sensitive_columns_dropped": [],
+  "target_bounds": null,
+  "language": {},
+  "applied_domain_config_file": "/content/domain_config.yaml"
+}

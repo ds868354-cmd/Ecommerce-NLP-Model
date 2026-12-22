@@ -1,0 +1,46 @@
+{
+  "name": "Ecommerce",
+  "industry": "ecommerce_retail",
+  "industry_source": "explicit (--industry / config)",
+  "model_type": "NLP",
+  "task": "classification",
+  "source_url": "https://synthetic.local",
+  "license": "Proprietary / internal use only",
+  "collection_method": "UNSPECIFIED - owner must confirm The original collection and labelling process is not documented in this run.",
+  "known_limitations": "Measured in this run (not a data-owner statement): 461004 rows used; 2 classes; largest '1.0' = 65.0% of rows, smallest '0.0' = 35.0% (imbalanced: rare-class metrics are less certain). Representativeness, labelling quality and sampling bias were not independently verified; results hold for this data distribution only.",
+  "complete": true,
+  "missing_fields": [],
+  "defaulted_fields": [
+    "collection_method",
+    "known_limitations"
+  ],
+  "field_sources": {
+    "source_url": "cli",
+    "license": "cli",
+    "collection_method": "default",
+    "known_limitations": "default"
+  },
+  "needs_owner_confirmation": true,
+  "metadata_file": null,
+  "n_rows_used": 461004,
+  "n_test_rows": 92201,
+  "class_distribution": {
+    "1.0": 299626,
+    "0.0": 161378
+  },
+  "dropped_columns": {},
+  "audit_findings": [],
+  "sensitive_features": [],
+  "sensitive_reviewed": {},
+  "sensitive_scan": {},
+  "sensitive_review_source": {},
+  "business_justified": {},
+  "sensitive_features_dropped": [],
+  "fairness_disparity": [],
+  "fairness_check_status": "NOT_APPLICABLE",
+  "fairness_review_pending": [],
+  "dropped_columns_category": {},
+  "unspecified_fields": [
+    "collection_method"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "generated_utc": "2026-12-22T07:49:38Z",
+  "model_type": "NLP",
+  "domain_config": {
+    "path": "/content/domain_config.yaml",
+    "sha256": "afdd2a0284432e6cf8b0c890cb1ec746aed2e75125c55d94a024a429d0bd6f98",
+    "domains": [
+      "healthcare",
+      "finance",
+      "real_estate",
+      "hr",
+      "ecommerce_retail"
+    ],
+    "warnings": [
+      "unknown domain(s) ['ecommerce'] -> using `domains: [all]` (every sensitive-data rule group stays active); valid values: 'all', a group ['healthcare', 'finance', 'real_estate', 'hr'], an alias such as 'banking' / 'health' / 'education', or one of the 113 industry keys"
+    ]
+  },
+  "drop_sensitive_features": {
+    "value": false,
+    "source": "not requested: sensitive columns are kept and audited"
+  },
+  "industry": {
+    "mode": "explicit",
+    "detected": {
+      "industry": "ecommerce_retail",
+      "confident": true,
+      "applied": "ecommerce_retail",
+      "source": "user selection"
+    },
+    "active_domains": [
+      "healthcare",
+      "finance",
+      "real_estate",
+      "hr",
+      "ecommerce_retail"
+    ],
+    "auto_drop_sensitive": false
+  },
+  "dropped_detail": [],
+  "retained_by_keep_sensitive_columns": [],
+  "domain_config_routing": {
+    "model_type": "NLP",
+    "mode": "full",
+    "applied": true,
+    "note": null
+  },
+  "dropped_before_training": {},
+  "sensitive_columns_in_model": {},
+  "status": {},
+  "business_justified": {},
+  "fairness_reviews": {},
+  "fairness_disparity": []
+}

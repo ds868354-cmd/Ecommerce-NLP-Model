@@ -1,0 +1,25 @@
+{
+  "status": "APPLIED",
+  "who": "NLP",
+  "domains": [
+    "healthcare",
+    "finance",
+    "real_estate",
+    "hr",
+    "ecommerce_retail"
+  ],
+  "name_detection": "regex cues + spaCy PERSON (en_core_web_sm)",
+  "texts_total": 490000,
+  "texts_with_redactions": 2443,
+  "entities_masked": {
+    "ID_NUMBER": 2443
+  },
+  "entities_masked_total": 2443,
+  "source_labels_total": 0,
+  "source_labels_with_redactions": 0,
+  "applied_before": "TF-IDF vectorisation / vocabulary / model training",
+  "limits": [
+    "regex rules are best-effort: free-text names without a cue, nicknames, misspelled IDs and PII inside images / scanned PDFs can survive",
+    "review a sample of the redacted text before sharing the model or the index"
+  ]
+}

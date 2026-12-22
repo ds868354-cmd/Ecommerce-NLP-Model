@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "run_id": "28c4e62e919d",
+  "generated_at": "2026-12-22T07:49:38Z",
+  "note": "COUNTS ONLY -- no matched values, names or identifiers are stored in this file.",
+  "model_type": "NLP",
+  "sections": {
+    "column_policy_nlp": {
+      "status": "APPLIED",
+      "who": "NLP",
+      "columns_checked": [
+        "raw_review_text",
+        "target_sentiment"
+      ],
+      "drop_sensitive_features": {
+        "value": false,
+        "source": "not requested: sensitive columns are kept and audited"
+      },
+      "sensitive_columns": {},
+      "domains_active": 5,
+      "note": "NLP trains on one text / sequence column and a label: no demographic feature columns exist, so DROP_SENSITIVE_FEATURES has nothing to remove from the model."
+    },
+    "text_redaction_nlp": {
+      "status": "APPLIED",
+      "who": "NLP",
+      "domains": [
+        "healthcare",
+        "finance",
+        "real_estate",
+        "hr",
+        "ecommerce_retail"
+      ],
+      "name_detection": "regex cues + spaCy PERSON (en_core_web_sm)",
+      "texts_total": 490000,
+      "texts_with_redactions": 2443,
+      "entities_masked": {
+        "ID_NUMBER": 2443
+      },
+      "entities_masked_total": 2443,
+      "source_labels_total": 0,
+      "source_labels_with_redactions": 0,
+      "applied_before": "TF-IDF vectorisation / vocabulary / model training",
+      "limits": [
+        "regex rules are best-effort: free-text names without a cue, nicknames, misspelled IDs and PII inside images / scanned PDFs can survive",
+        "review a sample of the redacted text before sharing the model or the index"
+      ]
+    },
+    "sensitive_scan": {
+      "status": "APPLIED",
+      "who": "NLP",
+      "drop_sensitive_features": {
+        "value": false,
+        "source": "not requested: sensitive columns are kept and audited"
+      },
+      "sensitive_columns_in_model": 0,
+      "sensitive_columns_dropped_before_training": 0,
+      "domains_active": 5,
+      "note": "counts only; see sensitive_scan_report.json for the governance detail"
+    }
+  }
+}
